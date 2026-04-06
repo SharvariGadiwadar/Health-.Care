@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Details</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="health.html">Health Topics</a>
+<a href="lifestyle.html">Lifestyle</a>
+<a href="help.html">Help</a>
+</nav>
+
+<div id="content"></div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const topic = params.get("topic");
+
+const data = {
+general: "General Health: Maintain hygiene,<br>      Eat balanced diet,<br> Exercise regularly.",
+disease: "Diabetes: Symptoms include high sugar, prevention includes healthy diet.",
+mental: "Mental Health: Stay positive, <br>Talk to people, <br>Manage stress.",
+eye: "Eye Care: Avoid screen strain, <br>Regular checkups.",
+dental: "Dental Care: Brush twice daily, <br>Avoid sugar.",
+elderly: "Elderly Care: Provide support, <br>Regular health checkups.",
+hospital: "Hospital Info: Visit nearby hospitals in emergency.",
+fitness: "Fitness: Exercise daily, <br>Stay active.",
+yoga: "Yoga: Practice meditation and breathing.",
+diet: "Nutrition: Eat fruits, <br>Vegetables, <br>Balanced Meals.",
+stress: "Stress: Relax, <br>Meditate, <br>Take breaks.",
+sleep: "Sleep: 7-8 hours sleep is important.",
+healthy: "Healthy Lifestyle: Combine diet,<br> Fitness, <br> Mental peace.",
+firstaid: "First Aid: Basic emergency care before medical help arrives."
+};
+
+document.getElementById("content").innerHTML = `
+<h1>${topic.toUpperCase()}</h1>
+<p>${data[topic]}</p>
+`;
+</script>
+
+</body>
+</html>
